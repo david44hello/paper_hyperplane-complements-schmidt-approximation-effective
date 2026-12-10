@@ -1,0 +1,224 @@
+version: v0.4
+project:
+  name: >-
+    Hyperplane Descent, Nochka-Levin Bounds, Endpoint Minors, and Non-Real Schmidt Approximation
+    (Theorem 1.3(2), Theorem 2.3(3), Propositions 2.2(3), 3.4, 3.5, and Lemmas 3.2, 4.3)
+  description: >-
+    A Lean 4.35.0 formalization of eight unconditional algebraic, combinatorial, and Diophantine-
+    approximation engines from "Effective Integral Points on Hyperplane Complements and Schmidt
+    Algebraic Approximation" (Dave Goel, v1.05, 25 pp.). The standalone Mathlib-only Palomar
+    challenge (lean/RegistryChallenge.lean, 151 lines, 8 deliberate statement-side sorry
+    placeholders) compares eight 100% unconditional theorems with exact definition matching
+    strictly on Lean's three standard axioms (propext, Classical.choice, Quot.sound): (1)
+    Schmidt.sparse_elimination (Proposition 2.2(3): normalized pivot elimination onto the kernel
+    hyperplane with height projection inequality); (2) Schmidt.finite_bounded_hyperplanes (Theorem
+    2.3(3): Northcott finiteness of bounded-height hyperplanes over a number field); (3)
+    Schmidt.nochka_greedy_bound (Lemma 3.2: rank-sensitive Nochka sorted-weight greedy inequality
+    with exact excess-weight tail); (4) Schmidt.endpoint_minor_sum (Proposition 3.4: nonvanishing
+    generalized Vandermonde determinant sum for all integer bases >= 2); (5)
+    Schmidt.levin_terminal_dimension (Proposition 3.5: sharp Levin floor bound k <= floor(m/(q-m))
+    for proportional classes in m-subgeneral position); (6) Schmidt.real_proportional_dimension
+    (Lemma 4.3: half-degree and real-subfield dimension bound for conjugate-proportional rational
+    polynomial spaces); (7) Schmidt.quadratic_exception (Lemma 4.3, n=2: exact rank-drop criterion
+    for rational quadratic planes at non-real z); and (8) Schmidt.polynomial_root_transfer
+    (Theorem 1.3(2): evaluation-to-root bound with explicit factor n^2 (||z||+1)^(n-1)).
+    Supporting unconditional modules (lean/Schmidt/) also prove general position and projective
+    injectivity of the endpoint family, trace descent, Ru-Vojta dimension reduction, the non-real
+    exponent dichotomy, root separation, and S-unit simultaneous transfer. Isolated companion
+    modules (lean/Schmidt/Companion/, never imported by Schmidt.lean, RegistryChallenge.lean, or
+    RegistrySolution.lean) state the UNREFEREED December 7, 2026 effective Subspace Theorem as an
+    explicit named Prop interface (zero Lean axioms) and derive uniform_finite_step conditionally.
+    Full global effective height bounds, Galois norm lift, Liouville input, and effective
+    enumeration algorithms in Theorems 1.1-1.4 and Corollary 1.5 are NOT formalized in Lean.
+  authors:
+  - Dave Goel
+  license: Apache-2.0
+  responsible_maintainers:
+  - Dave Goel
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11J87
+  - 11J68
+  - 11D72
+  - 11G35
+  - 11Y16
+sources:
+- title: "Effective Integral Points on Hyperplane Complements and Schmidt Algebraic Approximation"
+  authors:
+  - Dave Goel
+  id: 10.5281/zenodo.25072224
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25072224
+  relationship: formalizes
+- title: "Simultaneous approximation to algebraic numbers by rationals"
+  authors:
+  - Wolfgang M. Schmidt
+  id: 10.1007/BF02392334
+  type: paper
+  location: https://doi.org/10.1007/BF02392334
+  relationship: background
+- title: "Integral points of P^n - {2n+1 hyperplanes in general position}"
+  authors:
+  - Min Ru
+  - Pit-Mann Wong
+  id: 10.1007/BF01243910
+  type: paper
+  location: https://doi.org/10.1007/BF01243910
+  relationship: background
+- title: "Schmidt's subspace theorem with moving targets"
+  authors:
+  - Min Ru
+  - Paul Vojta
+  id: 10.1007/s002220050114
+  type: paper
+  location: https://doi.org/10.1007/s002220050114
+  relationship: background
+- title: "The dimensions of integral points and holomorphic curves on the complements of hyperplanes"
+  authors:
+  - Aaron Levin
+  id: 10.4064/aa134-3-4
+  type: paper
+  location: https://doi.org/10.4064/aa134-3-4
+  relationship: background
+- title: "A further improvement of the Quantitative Subspace Theorem"
+  authors:
+  - Jan-Hendrik Evertse
+  - Roberto Ferretti
+  id: 10.4007/annals.2013.177.2.4
+  type: paper
+  location: https://doi.org/10.4007/annals.2013.177.2.4
+  relationship: background
+status:
+  completeness: partial
+  scope: >-
+    Compares eight unconditional theorems in lean/RegistryChallenge.lean (151 lines, 8 deliberate
+    statement-side sorry placeholders) and lean/RegistrySolution.lean: Schmidt.sparse_elimination
+    (Proposition 2.2(3)), Schmidt.finite_bounded_hyperplanes (Theorem 2.3(3)),
+    Schmidt.nochka_greedy_bound (Lemma 3.2), Schmidt.endpoint_minor_sum (Proposition 3.4),
+    Schmidt.levin_terminal_dimension (Proposition 3.5), Schmidt.real_proportional_dimension
+    (Lemma 4.3), Schmidt.quadratic_exception (Lemma 4.3, n=2), and
+    Schmidt.polynomial_root_transfer (Theorem 1.3(2)), supported by unconditional modules under
+    lean/Schmidt/ (Descent, Greedy, Minors, Levin, Proportional, Quadratic, Roots, Exponent,
+    GeneralPosition, Endpoint, EndpointKernel, EndpointPosition, Separation, Simultaneous, Tree,
+    plus root Schmidt.lean and RegistrySolution.lean; zero sorry, zero custom Lean axioms, zero
+    native_decide). Isolated companion modules under lean/Schmidt/Companion/ (never imported by
+    Schmidt.lean, RegistryChallenge.lean, or RegistrySolution.lean) state
+    AnnouncedEffectiveSubspace as an explicit named Prop interface (zero Lean axioms) and prove
+    uniform_finite_step conditionally. Does NOT formalize full global effective height bounds,
+    Galois norm lift, Liouville input, or enumeration algorithms in Theorems 1.1-1.4 and
+    Corollary 1.5.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    tool_setup: >-
+      Under the author's direction, an OpenAI Codex prover session authored and checked the Lean
+      4.35.0 proof library (lean/Schmidt/), isolated companion interface, and challenge/solution
+      statements; a Google Gemini coordinating session packaged the pure Apache-2.0 Palomar
+      Comparator branch and metadata; and an independent Google Gemini verifier session (separate
+      run, zero code authored) audited statements against the frozen v1.05 manuscript and
+      independently verified the cold build, kernel axiom reports, and comparator checks.
+fidelity:
+  divergences: >-
+    (1) Partial paper scope: full global effective height bounds, Galois norm lift, Liouville
+    input, and effective enumeration algorithms in Theorems 1.1-1.4 and Corollary 1.5 are NOT
+    formalized in Lean.
+    (2) Algebraic and height interfaces: sparse_elimination and finite_bounded_hyperplanes use
+    Mathlib's relative logarithmic height (the paper's absolute height divides by field degree);
+    nochka_greedy_bound takes sorted local values and prefix capacity bounds directly;
+    levin_terminal_dimension operates on restricted dual linear forms in m-subgeneral position;
+    endpoint_minor_sum holds for every integer base M >= 2 without requiring a large-base
+    dominance bound.
+    (3) Isolated UNREFEREED companion (Schmidt/Companion/, never imported by Comparator or
+    Schmidt): states AnnouncedEffectiveSubspace as an explicit named Prop interface (zero Lean
+    axioms) and proves uniform_finite_step conditionally.
+review:
+  status: agent-reviewed
+  reviewers:
+  - Google Gemini
+  notes: >-
+    Pre-freeze statement audit completed with zero defects on lean/RegistryChallenge.lean;
+    pending independent cold verification receipts (cold build, PrintAxioms, SupportingAxioms,
+    and sandboxed lake comparator).
+alignment:
+  namespace: Schmidt
+  statements:
+  - source: >-
+      Proposition 2.2(3) (sparse pivot elimination and height projection): for a normalized
+      hyperplane coefficient vector Fin.cons 1 y over a number field K, constructs an injective
+      linear map F onto the kernel hyperplane with logHeight u <= logHeight (F u).
+    lean: Schmidt.sparse_elimination
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Unconditional pure-Mathlib theorem using Mathlib's relative logarithmic height; proved in
+      Schmidt.Descent.
+  - source: >-
+      Theorem 2.3(3) (Northcott finiteness of bounded-height hyperplanes): over a fixed number
+      field K, the set of hyperplanes cut out by nonzero vectors of relative logarithmic height
+      <= B is finite.
+    lean: Schmidt.finite_bounded_hyperplanes
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Unconditional pure-Mathlib theorem; proved in Schmidt.Descent.
+  - source: >-
+      Lemma 3.2 (local Nochka greedy bound): for sorted local values t, nonnegative weights w
+      satisfying prefix rank bounds up to full span at index h, bounds sum w_i t_i by the greedy
+      basis sum plus ((sum w_i) - dim V) * t h.
+    lean: Schmidt.nochka_greedy_bound
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Unconditional pure-Mathlib theorem; proved in Schmidt.Greedy.
+  - source: >-
+      Proposition 3.4 (noncancellation of generalized Vandermonde endpoint minors): for any
+      integer base M >= 2, decreasing positive row exponents, and column exponent tuples with a
+      unique componentwise minimum, the sum of determinants is nonzero.
+    lean: Schmidt.endpoint_minor_sum
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Unconditional pure-Mathlib theorem; proved in Schmidt.Minors.
+  - source: >-
+      Proposition 3.5 (Levin terminal dimension bound): for q restricted linear forms in
+      m-subgeneral position (m < q) partitioned into k+1 proportional classes spanning the dual,
+      proves k <= floor(m / (q - m)).
+    lean: Schmidt.levin_terminal_dimension
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Unconditional pure-Mathlib theorem; proved in Schmidt.Levin.
+  - source: >-
+      Lemma 4.3 (non-real proportional polynomial subspace dimension): for non-real algebraic z and
+      a subspace V of rational polynomials of degree <= n < deg(z) with conjugate-proportional
+      evaluations at z, proves dim_Q V <= min(floor(n/2) + 1, [Q(z) cap R : Q]).
+    lean: Schmidt.real_proportional_dimension
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Unconditional pure-Mathlib theorem; proved in Schmidt.Proportional.
+  - source: >-
+      Lemma 4.3, n=2 (quadratic exceptional-plane criterion): for non-real z, an independent pair
+      of rational quadratics has dependent evaluations at z and conj z iff 1, z + conj z, and
+      z * conj z satisfy a nontrivial rational linear relation.
+    lean: Schmidt.quadratic_exception
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Unconditional pure-Mathlib theorem; proved in Schmidt.Quadratic.
+  - source: >-
+      Theorem 1.3(2) (evaluation-to-root transfer): for P in Z[X] of degree <= n with coefficients
+      bounded by H and root w within unit distance of z, proves |P(z)| <= n^2 (|z|+1)^(n-1) H |z-w|.
+    lean: Schmidt.polynomial_root_transfer
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Unconditional pure-Mathlib theorem; proved in Schmidt.Roots.

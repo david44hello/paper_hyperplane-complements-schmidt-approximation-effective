@@ -1,0 +1,20 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "theorem_names": [
+    "Schmidt.sparse_elimination",
+    "Schmidt.finite_bounded_hyperplanes",
+    "Schmidt.nochka_greedy_bound",
+    "Schmidt.endpoint_minor_sum",
+    "Schmidt.levin_terminal_dimension",
+    "Schmidt.real_proportional_dimension",
+    "Schmidt.quadratic_exception",
+    "Schmidt.polynomial_root_transfer"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
