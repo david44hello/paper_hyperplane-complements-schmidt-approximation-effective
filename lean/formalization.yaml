@@ -144,9 +144,17 @@ review:
   reviewers:
   - Google Gemini
   notes: >-
-    Pre-freeze statement audit completed with zero defects on lean/RegistryChallenge.lean;
-    pending independent cold verification receipts (cold build, PrintAxioms, SupportingAxioms,
-    and sandboxed lake comparator).
+    Independent statement audit against frozen v1.05 manuscript and independent cold verification
+    on Lean 4.35.0 / Mathlib v4.35.0 passed with zero defects, zero errors, and zero warnings:
+    cold scripts/check.sh (3822 jobs, 19 zero-sorry proof modules; RegistryChallenge 3710 jobs
+    with 8 deliberate statement-side sorrys), PrintAxioms.lean (8/8) + SupportingAxioms.lean
+    (15/15) + full public-declaration axiom probe (29/29) strictly [propext, Classical.choice,
+    Quot.sound], whole-library 7/7 kernel replay (17/17 leaf olean replays + 60771-record export
+    accepted by all 6 bundled checkers plus standalone nanoda 0.4.32), and sandboxed bwrap lake
+    comparator (4/4 PASS across 7/7 kernels: standard, external standalone nanoda 0.4.32,
+    --paranoid with Lean paranoid + lean4lean 60385 decls + nanoda + con-leche --verified 60388
+    decls + con-ron --verified 60388 decls + Lean default, and negative-control rejection exit 1
+    on mutated Schmidt.endpoint_minor_sum).
 alignment:
   namespace: Schmidt
   statements:

@@ -50,5 +50,31 @@ axioms (`propext`, `Classical.choice`, `Quot.sound`):
 ## 4. Verification
 
 See `scripts/check.sh`, `PrintAxioms.lean`, `SupportingAxioms.lean`, `CLAIM_MAP.tsv`, and
-`AUDIT_NOTES.md`. Pending independent cold verification receipts (`scripts/check.sh`,
-`PrintAxioms.lean`, `SupportingAxioms.lean`, and sandboxed `bwrap` `lake comparator --paranoid`).
+`AUDIT_NOTES.md`. Independently verified from a clean cold checkout on Lean `4.35.0` / Mathlib
+`v4.35.0` with zero code defects, zero errors, and zero warnings:
+
+- **Cold `bash scripts/check.sh`:** `Build completed successfully (3822 jobs)`, `0` errors and `0`
+  warnings across all `19` zero-sorry proof modules (`RegistryChallenge` `3710` jobs with the exact
+  `8` deliberate statement-side `sorry` placeholders).
+- **Kernel axiom audits:** `PrintAxioms.lean` (`8/8` Comparator targets), `SupportingAxioms.lean`
+  (`15/15` supporting declarations), and an independent all-declarations axiom probe (`29/29`
+  public theorems across `Schmidt.*` and `Schmidt.Companion.*`) all report strictly standard axioms
+  (`[propext, Classical.choice, Quot.sound]`, zero unpermitted axioms).
+- **Whole-library `7/7` kernel replay (`60,771` declaration records, `85/85` safe names,
+  `missing=0`):**
+  - `leanchecker` `.olean` replay: `17/17` leaf modules accepted (`1` declaration-free parent
+    `Schmidt`) + `RegistrySolution` accepted.
+  - All `6/6` bundled export checkers (`leanchecker --from-export`, `leanchecker-paranoid
+    --from-export`, `lean4lean --import` `60,768` declarations, `nanoda` `62,937` declarations,
+    `con-leche --verified` `60,771` declarations, `con-ron --verified` `60,771` declarations) plus
+    external standalone `nanoda 0.4.32` (`62,937` declarations) accepted with strictly standard
+    axioms.
+- **Sandboxed `bwrap` `lake comparator` suite (`4/4` PASS, `7/7` kernels, all `8` targets):**
+  - Standard: `Your solution is okay!` (Lean default kernel).
+  - External standalone `nanoda 0.4.32`: `Your solution is okay!`.
+  - Paranoid (`--paranoid`): `Your solution is okay!` across all `6/6` bundled kernels (`Lean
+    paranoid`, `lean4lean` `60,385` declarations, `nanoda`, `con-leche --verified` `60,388`
+    declarations, `con-ron --verified` `60,388` declarations, and `Lean default`).
+  - Negative control (mutating `2 ≤ M` to `3 ≤ M` in `Schmidt.endpoint_minor_sum` inside
+    `RegistryChallenge.lean`): rejected cleanly (`exit 1`, statement mismatch on
+    `Schmidt.endpoint_minor_sum`).
